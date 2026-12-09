@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test } from '@playwright/test';
 
 
 test('тестові дані для перевірки логіну', async () => { 
@@ -7,7 +7,7 @@ test('тестові дані для перевірки логіну', async () 
     console.log('Масив Emails до мутації', testEmails);
 
     testEmails.push('another@example.com');
-    console.log('Масив Emails після мутаці]', testEmails);
+    console.log('Масив Emails після мутації]', testEmails);
 
     let checkPassed = 0; //дана змінна буде перезаписуватись в циклі, const - переприсвоїти не можна
 
@@ -22,7 +22,7 @@ test('перевірка кількості знайдених рецептів'
     const recipesFoundNumber = Number(recipesFoundText);    
 
     if (recipesFoundNumber === 0) {
-        console.log('Резельтатів не знайдено');
+        console.log('Результатів не знайдено');
     } else if (recipesFoundNumber === expectedCount) {
         console.log(`Знайдено очікувану кількість рецептів: ${recipesFoundNumber}`);
     } else {
@@ -51,7 +51,7 @@ test('перебір email через continue і break', async () => {
             console.log('Знайдено another@example.com, зупинка циклу');
             break;
         } else {
-            console.log(`Превірка №${checkPassed + 1}: ${email}`);
+            console.log(`Перевірка №${checkPassed + 1}: ${email}`);
             checkPassed++;
         }
     }
@@ -78,5 +78,8 @@ test('зменшення часу приготування через цикли
         timeToCook2 -= 10; //наближує умову до завершення
         console.log(`Поточний час: ${timeToCook2} хв`)
     } while (timeToCook2 >= 30);
+
+    //Результати розійдуться, якщо стартове значення вже менше за 30 (наприклад, 20):
+    //while не виконається жодного разу, а do...while виконає тіло один раз.
 
 });
